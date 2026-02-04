@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Ammu 🤍</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Segoe UI,sans-serif;
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  background:#fff;
+  width:92%;
+  max-width:420px;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  animation:pop 1s ease;
+  z-index:2;
+}
+
+@keyframes pop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+h1{color:#ff4d6d}
+p{font-size:14px;line-height:1.6;color:#333}
+
+.hidden{display:none}
+
+button{
+  margin-top:15px;
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+}
+
+/* cake */
+.cake{
+  font-size:60px;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px #ff4d6d}
+  to{text-shadow:0 0 35px #ff9a9e}
+}
+
+/* slider */
+.slider{
+  width:100%;
+  height:260px;
+  border-radius:15%;
+  overflow:hidden;
+  margin:15px auto;
+  border:3px solid #ff4d6d;
+  position:relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+.slider img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:absolute;
+  opacity:0;
+  transition:opacity 1.5s ease;
+}
+.slider img.active{opacity:1}
+
+/* confetti */
+.confetti{
+  position:absolute;
+  width:8px;height:8px;
+  top:-10px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="song.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<!-- STEP 1 : BIRTHDAY -->
+<div id="step1">
+  <div class="cake">🎂</div>
+  <h1>Happy Birthday Ammu 🤍</h1>
+  <p>Indha naal special-ah start aaganum.</p>
+</div>
+
+<!-- STEP 2 : PHOTO SLIDER -->
+<div id="step2" class="hidden">
+  <div class="slider">
+    <img src="photo1.jpeg" class="active">
+    <img src="photo2.jpeg">
+    <img src="photo3.jpeg">
+    <img src="photo4.jpeg">
+    <img src="photo5.jpeg">
+  </div>
+  <p>Indha moments ellam… en mind-la silent-aa play aagum.</p>
+</div>
+
+<!-- STEP 3+ : MESSAGES -->
+<p id="s1" class="hidden">
+Namma first meet oru bus-la.<br>
+Sandai nadandha neram.<br>
+Appo love illa… aana destiny start aachu.
+</p>
+
+<p id="s2" class="hidden">
+Life-la neraya problems.<br>
+<br>
+Aana unna maadhiri oruthana<br>
+naan love pannadhe illa.
+</p>
+
+<p id="s3" class="hidden">
+Nee en life-ku kedacha varam.<br>
+Naan kovapattalum nee vandhu pesuva.<br>
+Care pannuva.
+</p>
+
+<p id="s4" class="hidden">
+Ippo ellam maari irukkalam.<br>
+Aana naan unna ippayum<br>
+ore maadhiri dhaan love pannren.<br><br>
+Enakku ellam nee dhaan.
+</p>
+
+<p id="hiddenMsg" class="hidden">
+Naan first-la irundha maadhiri dhaan irukken.<br>
+Nee apdi illa.<br><br>
+
+Munna naan kovapattalum nee vandhu pesuva.<br>
+Ippo adhellam romba naal aachu.<br><br>
+
+Ippo kova illa.<br>
+Sandai illa.<br>
+Aana en mind full-aa empty.
+</p>
+
+<button onclick="next()">Next ❤️</button>
+
+</div>
+
+
+<script>
+let stage=1;
+let msg=1;
+let slides=document.querySelectorAll(".slider img");
+let si=0;
+
+function next(){
+  if(stage===1){
+    document.getElementById("bgm").play();
+    confetti();
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+    startSlider();
+    stage=2;
+    return;
+  }
+  if(stage===2){
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("s1").classList.remove("hidden");
+    stage=3;
+    return;
+  }
+
+  if(msg<=4){
+    document.getElementById("s"+msg).classList.add("hidden");
+    msg++;
+    if(msg<=4) document.getElementById("s"+msg).classList.remove("hidden");
+    else document.getElementById("hiddenMsg").classList.remove("hidden");
+  }
+}
+
+function startSlider(){
+  setInterval(()=>{
+    slides[si].classList.remove("active");
+    si=(si+1)%slides.length;
+    slides[si].classList.add("active");
+  },1800);
+}
+
+function confetti(){
+  for(let i=0;i<70;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+</body>
+</html>
